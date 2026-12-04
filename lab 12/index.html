@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Feedback</title>
+
+    <link rel="stylesheet" href="src\style.css">
+    <script src="src\script.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <h1>Цифровой Кампус.</h1>
+
+        <h2>Поделись своим мнением</h2>
+        <p class="subtitle">
+            Есть идея или обнаружили проблему?
+            Расскажите нам об этом!
+        </p>
+
+        <form id="feedbackForm" novalidate>
+
+            <!-- юзернейм -->
+            <div class="form-group">
+                <label for="username">Ваше имя</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Введите имя"
+                    required
+                >
+
+                <small class="error" id="nameError"></small>
+            </div>
+
+            <!-- почта -->
+            <div class="form-group">
+                <label for="email">Электронная почта</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@mail.com"
+                    required
+                >
+
+                <small class="error" id="emailError"></small>
+            </div>
+
+            <!-- тема обращения -->
+            <div class="form-group">
+                <label for="topic">Тема обращения </label>
+
+                <select id="topic" required>
+                    <option value="">Выберите тему</option>
+                    <option value="idea">Предложение по улучшению</option>
+                    <option value="problem">Сообщить об ошибке</option>
+                    <option value="question">Вопрос</option>
+                    <option value="review">Отзыв</option>
+                </select>
+
+                <small class="error" id="topicError"></small>
+            </div>
+
+            <!-- сообщение -->
+            <div class="form-group">
+                <label for="message">Ваше сообщение</label>
+
+                <textarea
+                    id="message"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Опишите вашу идею или проблему..."
+                    required
+                ></textarea>
+
+                <p class="counter">
+                    <span id="charCount">0</span> / 500 символов
+                </p>
+
+                <small class="error" id="messageError"></small>
+            </div>
+
+            <!-- связь -->
+            <fieldset class="form-group">
+                <legend>Предпочтительный способ связи</legend>
+
+                <div class="radio-group">
+                    <label>
+                        <input
+                            type="radio"
+                            name="contact"
+                            value="email"
+                            checked
+                        >
+                        Email
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="contact"
+                            value="none"
+                        >
+                        Не требуется
+                    </label>
+                </div>
+            </fieldset>
+
+            <!-- cогласие -->
+            <div class="form-group agreement-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="agreement" required>
+                    Я согласен на обработку данных *
+                </label>
+
+                <small class="error" id="agreementError"></small>
+            </div>
+
+            <!-- kнопка отправки -->
+            <button type="submit">
+                Отправить обращение
+            </button>
+
+        </form>
+
+        <!-- результат -->
+        <div id="result" aria-live="polite"></div>
+
+    </main>
+
+</body>
+</html>
